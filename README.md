@@ -21,9 +21,9 @@
 ## Overview
 
 The **Strategy Research Platform** is a quantitative backtesting and simulation system composed of three highly-integrated components:
-1. **[Market Data Pipeline](file:///Users/khushalarora/Documents/Career/Trading-System-Workspace/market-data-pipeline/Backtester-Oriented-Market-Data-Pipeline)**: Standardizes and stores historical market data and corporate actions (dividends).
-2. **[Event-Driven Backtesting Engine](file:///Users/khushalarora/Documents/Career/Trading-System-Workspace/market-data-pipeline/Event-Driven-Backtesting-Engine)**: Runs lookahead-free historical simulations with realistic transaction cost profiles.
-3. **[Strategy Research Terminal](file:///Users/khushalarora/Documents/Career/Trading-System-Workspace/market-data-pipeline/strategy-research-terminal)**: Provides a web interface with real-time WebSocket streaming, PostgreSQL-backed session/run persistence, and LLM-powered strategy coding and reporting.
+1. **[Market Data Pipeline](https://github.com/khushal0811/Backtester-Oriented-Market-Data-Pipeline)**: Standardizes and stores historical market data and corporate actions (dividends).
+2. **[Event-Driven Backtesting Engine](https://github.com/khushal0811/Event-Driven-Backtesting-Engine)**: Runs lookahead-free historical simulations with realistic transaction cost profiles.
+3. **[Strategy Research Terminal](https://github.com/khushal0811/strategy-research-terminal)**: Provides a web interface with real-time WebSocket streaming, PostgreSQL-backed session/run persistence, and LLM-powered strategy coding and reporting.
 
 ### Terminal Interface Preview
 
@@ -206,9 +206,9 @@ CREATE DATABASE strategy_terminal;
 2. Create a `.env` file in `strategy-research-terminal/backend/.env`:
    ```env
    # Submodule Path Configuration
-   DATA_DIR=/Users/khushalarora/Documents/Career/Trading-System-Workspace/market-data-pipeline/Backtester-Oriented-Market-Data-Pipeline/data
-   ENGINE_PATH=/Users/khushalarora/Documents/Career/Trading-System-Workspace/market-data-pipeline/Event-Driven-Backtesting-Engine
-   PIPELINE_PATH=/Users/khushalarora/Documents/Career/Trading-System-Workspace/market-data-pipeline/Backtester-Oriented-Market-Data-Pipeline
+   DATA_DIR=/path/to/Backtester-Oriented-Market-Data-Pipeline/data
+   ENGINE_PATH=/path/to/Event-Driven-Backtesting-Engine
+   PIPELINE_PATH=/path/to/Backtester-Oriented-Market-Data-Pipeline
 
    # Security & Persistence
    DATABASE_URL=postgresql://postgres:postgres@localhost:5432/strategy_terminal
