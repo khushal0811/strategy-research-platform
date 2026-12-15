@@ -184,12 +184,25 @@ cd strategy-research-platform
 
 ---
 
-### Step 2: Database Setup
+### Step 2: Database Setup (Supabase)
 
-Create a PostgreSQL database for the application:
-```sql
-CREATE DATABASE strategy_terminal;
-```
+The backend uses a hosted Postgres database. Supabase's free tier is enough.
+
+1. Create a project at supabase.com. Save the database password you set.
+2. Open Project Settings, then Database, then Connection string, and copy the
+   **Session pooler** string. It looks like:
+
+   ```
+   postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+   ```
+
+3. Use that value as `DATABASE_URL` in the backend `.env` (step 3) and in the Render
+   dashboard (see "Deploying the backend"). The session pooler is recommended for a
+   long-running server; the transaction pooler on port 6543 also works.
+4. Tables are created automatically on startup, so there is no migration step.
+
+The app connects over TLS and disables asyncpg's prepared-statement cache, so both
+Supabase pooler modes work without extra configuration.
 
 ---
 
@@ -211,7 +224,7 @@ CREATE DATABASE strategy_terminal;
    PIPELINE_PATH=/path/to/Backtester-Oriented-Market-Data-Pipeline
 
    # Security & Persistence
-   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/strategy_terminal
+   DATABASE_URL=postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
    JWT_SECRET_KEY=generate-a-secure-random-key-with-secrets-module
 
    # LLM Analysis
