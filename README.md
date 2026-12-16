@@ -318,3 +318,75 @@ All **126 tests** should pass.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+## Deploying the backend (Render)
+
+The Docker image bundles all three repos, so one service runs the API, the engine, and
+the data pipeline.
+
+1. Create a Web Service from this repo. Render picks up `render.yaml`, which sets
+   `DATA_DIR`, `ENGINE_PATH`, and `PIPELINE_PATH`.
+2. Add these environment variables in the Render dashboard:
+
+   | Variable | Value |
+   | --- | --- |
+   | `DATABASE_URL` | The Supabase connection string from Step 2 |
+   | `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+   | `CORS_ORIGINS` | The frontend origin, for example `https://strategy-research-terminal.vercel.app` |
+
+3. Deploy, then check `/health` returns `{"status":"ok"}`. On the first start the
+   backend creates its tables in Supabase and logs `[db] host=... ssl=require`.
+4. The frontend needs `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_WS_URL` pointing at this
+   service, plus the Supabase and Groq keys, all set on Vercel.
+
+---
+
+## Authentication (Supabase Auth)
+
+Sign-in is handled by Supabase, with Google and GitHub as providers. The frontend gets
+a session from `supabase-js`; the backend verifies the access token against the
+project's public keys and maps it to a local user row that holds the cost settings.
+Sign-in is optional: the terminal works without an account, but runs are only saved
+when signed in.
+
+### 1. Create the OAuth apps
+
+Google:
+
+1. In the Google Cloud console, go to APIs and Services, then Credentials.
+2. Create Credentials, then OAuth client ID, then Web application.
+3. Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`
+   (the Supabase callback, not the app URL).
+4. Copy the Client ID and Client Secret.
+
+GitHub:
+
+1. Go to github.com/settings/developers, then New OAuth App.
+2. Homepage URL: `https://strategy-research-terminal.vercel.app`
+3. Authorization callback URL: `https://<project-ref>.supabase.co/auth/v1/callback`
+4. Copy the Client ID and Client Secret.
+
+### 2. Enable the providers in Supabase
+
+1. Authentication, then Providers: turn on Google and GitHub and paste each Client ID
+   and Secret.
+2. Authentication, then URL Configuration:
+   - Site URL: `https://strategy-research-terminal.vercel.app`
+   - Redirect URLs: add `https://strategy-research-terminal.vercel.app/terminal` and
+     `http://localhost:3000/terminal` for local development.
+
+### 3. Set the environment variables
+
+Backend, on Render: `SUPABASE_URL`, `DATABASE_URL`, `CORS_ORIGINS`.
+
+Frontend, on Vercel:
+
+| Variable | Value |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the anon public key (Project Settings, API) |
+| `NEXT_PUBLIC_API_URL` | the Render service URL |
+| `NEXT_PUBLIC_WS_URL` | the same URL with `wss://` |
+| `GROQ_API_KEY` | for the copilot route |
