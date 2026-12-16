@@ -19,6 +19,9 @@ services:
       # Supabase project URL, used to verify access tokens (JWKS).
       - key: SUPABASE_URL
         sync: false
+      # Groq key for the strategy copilot. Backend only; never sent to the browser.
+      - key: GROQ_API_KEY
+        sync: false
       # Optional: only if the project still uses the legacy symmetric JWT secret.
       - key: SUPABASE_JWT_SECRET
         sync: false
