@@ -16,8 +16,11 @@ services:
       # Supabase -> Project Settings -> Database -> Connection string (Session pooler).
       - key: DATABASE_URL
         sync: false
-      # Signs the app's JWT sessions. Generate with: openssl rand -hex 32
-      - key: JWT_SECRET_KEY
+      # Supabase project URL, used to verify access tokens (JWKS).
+      - key: SUPABASE_URL
+        sync: false
+      # Optional: only if the project still uses the legacy symmetric JWT secret.
+      - key: SUPABASE_JWT_SECRET
         sync: false
       # Exact frontend origins allowed to call the API.
       - key: CORS_ORIGINS
