@@ -349,7 +349,9 @@ Sign-in is handled by Supabase, with Google and GitHub as providers. The fronten
 a session from `supabase-js`; the backend verifies the access token against the
 project's public keys and maps it to a local user row that holds the cost settings.
 Sign-in is optional: the terminal works without an account, but runs are only saved
-when signed in.
+when signed in. Accounts can use email and password (with confirmation by email),
+Google, or GitHub. The sign-in page also offers a password reset flow that emails a
+link to `/reset-password`.
 
 ### 1. Create the OAuth apps
 
@@ -374,8 +376,12 @@ GitHub:
    and Secret.
 2. Authentication, then URL Configuration:
    - Site URL: `https://strategy-research-terminal.vercel.app`
-   - Redirect URLs: add `https://strategy-research-terminal.vercel.app/terminal` and
-     `http://localhost:3000/terminal` for local development.
+   - Redirect URLs: add these four, so sign-in and password reset both come back to
+     the right page:
+     - `https://strategy-research-terminal.vercel.app/terminal`
+     - `https://strategy-research-terminal.vercel.app/reset-password`
+     - `http://localhost:3000/terminal`
+     - `http://localhost:3000/reset-password`
 
 ### 3. Set the environment variables
 
