@@ -94,7 +94,7 @@ The backend runs on Render from this repo's `Dockerfile` (see `render.yaml` for 
 - **Market data is a cache.** On Render the disk is wiped on each deploy, so data is downloaded again.
 - **Simplified fills.** Orders fill at the next open plus a slippage setting. There is no volume limit or market impact, so illiquid stocks are not modelled realistically.
 - **Long only, mostly daily.** No short selling. Intraday intervals work but are less tested.
-- **Custom strategy code is not sandboxed.** The engine can run user-written strategy code with `exec`. That is fine on a local machine but unsafe on a public server, and it should be disabled before real use.
+- **Custom Python strategies are off by default.** The engine can run user-written strategy code with `exec`, which has no sandbox, so the server refuses it unless `ALLOW_CUSTOM_STRATEGIES=true` is set. Only turn that on for your own machine. The hosted demo has it off.
 
 ## License
 
