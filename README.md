@@ -32,7 +32,7 @@ A backtest, step by step:
 4. The browser opens a WebSocket. The engine runs in a worker thread and sends progress, trades, and final metrics over it.
 5. When a run finishes, it is saved to PostgreSQL so you can reopen it from the history panel.
 
-The Optimizer tab runs walk-forward optimization over the same engine. You give each parameter a list or range of values. For every fold the optimizer picks the best combination on a train window, runs only that combination on the test window right after it, and reports the train-to-test gap, which is the overfitting. Optimizer runs stream over their own WebSocket and are saved to the same history list.
+The Optimizer tab runs walk-forward optimization over the same engine. You give each parameter a list or range of values and choose a number of folds and a train-to-test ratio, which fix the window lengths. For every fold the optimizer picks the best combination on a train window, runs only that combination on the test window right after it, and reports the train-to-test gap, which is the overfitting. Optimizer runs stream over their own WebSocket and are saved to the same history list.
 
 AI is used in two places only: choosing a stock universe from a plain-English description, and writing the performance report after a backtest. It is not in the strategy path.
 
